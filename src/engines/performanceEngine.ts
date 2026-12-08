@@ -25,7 +25,7 @@ subjects: ReviewBucketSubject[];
 }
 
 export function getQuestionDifficulty(
-question: Question,
+_question: Question,
 progress?: QuestionProgress
 ): DifficultyLevel {
 const lapses = progress?.lapses ?? 0;
