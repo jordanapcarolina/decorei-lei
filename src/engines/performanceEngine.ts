@@ -1,4 +1,4 @@
-﻿import type {
+import type {
 DifficultyLevel,
 Question,
 QuestionProgress,
@@ -85,28 +85,18 @@ const targetTs = nowMs + b.days * dayMs;
 
 const matched = trackedQuestions.filter((q) => {
   const p = progressMap[q.id];
-  const lapses = p?.lapses ?? 0;
-  const correctCount = p?.correct_count ?? 0;
+  const nextReview = p?.next_review ?? 0;
   const interval = p?.interval_days ?? 1;
-  const isOnlyRight = lapses === 0 && correctCount > 0;
 
-  if (b.days === 1) {
-    if (isOnlyRight) return false;
-    return lapses >= 1;
-  }
-  if (b.days === 7) {
-    if (isOnlyRight) return interval <= 7;
-    return lapses >= 2 && interval <= 7;
-  }
-  if (b.days === 15) {
-    if (isOnlyRight) return interval > 7 && interval <= 15;
-    return lapses >= 3 && interval > 7 && interval <= 15;
-  }
-  if (isOnlyRight) return interval > 15;
-  return lapses >= 4 && interval > 15;
+  if (nextReview <= 0 || nextReview > nowMs) return false;
+
+  if (b.days === 1) return interval <= 1;
+  if (b.days === 7) return interval > 1 && interval <= 7;
+  if (b.days === 15) return interval > 7 && interval <= 15;
+  return interval > 15;
 });
 
-const bySubject: Record<string, Question[]> = {};
+    const bySubject: Record<string, Question[]> = {};
 matched.forEach((q) => {
   const subj = q.subject || 'Geral';
   if (!bySubject[subj]) bySubject[subj] = [];

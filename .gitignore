@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.env
+.env.*
+!.env.example
+
+# LEX_SECURITY_IGNORE_V1
+/backups/
+/supabase/.temp/
+/supabase/functions/.env
